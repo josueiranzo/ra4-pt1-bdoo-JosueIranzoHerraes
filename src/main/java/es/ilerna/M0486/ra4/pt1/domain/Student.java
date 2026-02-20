@@ -1,10 +1,5 @@
 package es.ilerna.M0486.ra4.pt1.domain;
 
-import javax.persistence.DiscriminatorValue;
-import javax.persistence.Entity;
-
-@Entity
-@DiscriminatorValue("STUDENT")
 public class Student extends Person {
 
 	private String studentCode;
@@ -24,5 +19,11 @@ public class Student extends Person {
 
 	public void setStudentCode(String studentCode) {
 		this.studentCode = studentCode;
+	}
+
+	@Override
+	public String toString() {
+		return "Student(name=" + getName() + ", surname=" + getSurname() + ", phoneNumber=" + getPhoneNumber()
+				+ ", studentCode=" + studentCode + ", vehicles=" + getVehicles() + ")";
 	}
 }

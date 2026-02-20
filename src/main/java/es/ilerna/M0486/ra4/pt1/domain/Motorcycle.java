@@ -1,10 +1,5 @@
 package es.ilerna.M0486.ra4.pt1.domain;
 
-import javax.persistence.Entity;
-import javax.persistence.Table;
-
-@Entity
-@Table(name = "motorcycle")
 public class Motorcycle extends Vehicle {
 
 	private boolean hasSidecar;
@@ -24,5 +19,11 @@ public class Motorcycle extends Vehicle {
 
 	public void setHasSidecar(boolean hasSidecar) {
 		this.hasSidecar = hasSidecar;
+	}
+
+	@Override
+	public String toString() {
+		return "Motorcycle(brand=" + getBrand() + ", year=" + getYear() + ", price=" + getPrice()
+				+ ", hasSidecar=" + hasSidecar + ")";
 	}
 }

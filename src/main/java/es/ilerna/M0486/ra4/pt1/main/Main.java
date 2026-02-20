@@ -61,11 +61,91 @@ public class Main {
 	}
 	
 	private static void phase1() {
-		// TODO: Implementar phase1
+		ObjectContainer db = null;
+		
+		try {
+			db = Db4oManager.open();
+			
+			Car car1 = new Car("Toyota", 2020, 18000.0f, 5, 5);
+			Motorcycle motorcycle1 = new Motorcycle("Yamaha", 2021, 9000.0f, false);
+			Plane plane1 = new Plane("Boeing", 2018, 900000.0f, 22222, false);
+			
+			Student student1 = new Student("Anna", "Lopez", 11111111, "STU001");
+			student1.addVehicle(car1);
+			
+			Car car2 = new Car("Seat", 2022, 19999.0f, 5, 5);
+			Motorcycle motorcycle2 = new Motorcycle("Yamaha", 2021, 9000.0f, false);
+			
+			Student student2 = new Student("Jordi", "Martinez", 22222222, "STU002");
+			student2.addVehicle(motorcycle2);
+			
+			Plane plane2 = new Plane("Boeing", 2018, 900000.0f, 22222, false);
+			
+			Student student3 = new Student("Clara", "Sanchez", 33333333, "STU003");
+			student3.addVehicle(plane2);
+			
+			Plane plane3 = new Plane("Cessna", 2015, 120000.0f, 11111, true);
+			
+			Teacher teacher1 = new Teacher("Joan", "Perez", 44444444, "TEA001");
+			teacher1.addVehicle(plane3);
+			
+			Car car3 = new Car("Ford", 2019, 15000.0f, 3, 4);
+			
+			Teacher teacher2 = new Teacher("Maria", "Gomez", 55555555, "TEA002");
+			teacher2.addVehicle(car3);
+			
+			Motorcycle motorcycle3 = new Motorcycle("Harley-Davidson", 2018, 20000.0f, true);
+			
+			Teacher teacher3 = new Teacher("Pere", "Ruiz", 66666666, "TEA003");
+			teacher3.addVehicle(motorcycle3);
+			
+			db.store(student1);
+			db.store(student2);
+			db.store(student3);
+			db.store(teacher1);
+			db.store(teacher2);
+			db.store(teacher3);
+			
+			db.commit();
+			
+			System.out.println("Fase 1: Dades creades i desades correctament a la base de dades.");
+		} catch (Exception ex) {
+			if (db != null) db.rollback();
+			ex.printStackTrace();
+		} finally {
+			if (db != null) db.close();
+		}
 	}
 	
 	private static void phase2() {
-		// TODO: Implementar phase2
+		ObjectContainer db = null;
+		
+		try {
+			db = Db4oManager.open();
+			
+			List<Person> persons = loadAll(db, Person.class);
+			
+			if (persons.isEmpty()) {
+				System.out.println("No hi ha dades a la base de dades. Executa primer la Fase 1.");
+				return;
+			}
+			
+			for (Person p : persons) {
+				if (p.getVehicles() != null && !p.getVehicles().isEmpty()) {
+					p.removeVehicle(p.getVehicles().get(0));
+					db.store(p);
+				}
+			}
+			
+			db.commit();
+			
+			System.out.println("Fase 2: Vehicles eliminats correctament.");
+		} catch (Exception ex) {
+			if (db != null) db.rollback();
+			ex.printStackTrace();
+		} finally {
+			if (db != null) db.close();
+		}
 	}
 
 	private static void phase3() {

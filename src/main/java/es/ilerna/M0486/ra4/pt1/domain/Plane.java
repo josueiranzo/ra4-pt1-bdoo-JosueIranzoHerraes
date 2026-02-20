@@ -1,10 +1,5 @@
 package es.ilerna.M0486.ra4.pt1.domain;
 
-import javax.persistence.Entity;
-import javax.persistence.Table;
-
-@Entity
-@Table(name = "plane")
 public class Plane extends Vehicle {
 
 	private int tailNumber;
@@ -34,5 +29,11 @@ public class Plane extends Vehicle {
 	
 	public void setAutopilot(boolean autopilot) {
 		this.autopilot = autopilot;
+	}
+
+	@Override
+	public String toString() {
+		return "Plane(brand=" + getBrand() + ", year=" + getYear() + ", price=" + getPrice()
+				+ ", tailNumber=" + tailNumber + ", autopilot=" + autopilot + ")";
 	}
 }

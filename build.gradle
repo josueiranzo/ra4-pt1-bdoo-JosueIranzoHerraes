@@ -4,6 +4,10 @@ plugins {
 	id 'eclipse'
 }
 
+application {
+	mainClass = 'es.ilerna.M0486.ra4.pt1.main.Main'
+}
+
 repositories {
 	gradlePluginPortal()
 	mavenCentral()

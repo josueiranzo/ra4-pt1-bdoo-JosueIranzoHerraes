@@ -1,20 +1,7 @@
 package es.ilerna.M0486.ra4.pt1.domain;
 
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.Inheritance;
-import javax.persistence.InheritanceType;
-import javax.persistence.Table;
-
-@Entity
-@Table(name = "vehicle")
-@Inheritance(strategy = InheritanceType.JOINED)
 public abstract class Vehicle {
 	
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private int id;
 	private String brand;
 	private int year;
